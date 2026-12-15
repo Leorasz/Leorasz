@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semimartingale Optimal Transport on Hadamard Manifolds — Leo Rasmussen</title>
+  <meta name="description" content="Independent study report with Prof. Yu-Jui Huang: adapting Tan–Touzi Kantorovich duality for controlled continuous semimartingales to Hadamard manifolds of bounded curvature." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Leo Rasmussen</a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="https://github.com/Leorasz" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" style="border-top: none; padding-bottom: 1.5rem;">
+      <div class="container paper-header">
+        <h1>Semimartingale Optimal Transport on Hadamard Manifolds<br>
+          of Bounded Curvature: the Duality Identity
+        </h1>
+        <p class="paper-meta">
+          Leo Rasmussen · Independent Study with <strong>Prof. Yu-Jui Huang</strong> · November 2026<br>
+          University of Colorado Boulder · Applied Mathematics
+        </p>
+        <div class="hero-links">
+          <a class="btn btn-primary" href="smot-hadamard.pdf" target="_blank">Download PDF</a>
+          <a class="btn btn-ghost" href="research.html">← Research</a>
+          <a class="btn btn-ghost" href="index.html">← Home</a>
+        </div>
+      </div>
+    </section>
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="abstract">
+          <h3>Abstract</h3>
+          <p>
+            We adapt the Kantorovich duality of Tan–Touzi for optimal transportation under controlled continuous semimartingale dynamics from \(\mathbb{R}^d\) to a Hadamard manifold whose sectional curvature is bounded below. The admissible characteristics are allowed to depend on the current position and are not required to be bounded; they are only assumed to have closed graph and convex fibers. Coercivity of the cost is imposed intrinsically.
+          </p>
+          <p class="mt-2">
+            The proof works entirely in the global chart \(\mathrm{Log}_p\). Geometry enters in exactly two places: the Hessian comparison theorem supplies a non-explosion estimate, while Rauch comparison controls the diffusion coefficient in the chart. Closure of the constraint under weak limits and lower semicontinuity of the cost are obtained from Ioffe’s theorem together with the uniform integrability coming from coercivity. Convexity and the measurable-selection step are carried out in the enlarged-space framework, and the duality identity then follows from the Fenchel–Moreau theorem in the form of Deuschel–Stroock. The infimum of the primal problem is attained whenever it is finite.
+          </p>
+        </div>
+
+        <h2 style="margin-top: 2.5rem;">Motivation and Applications</h2>
+        <p class="muted">
+          Tan–Touzi provide model-independent bounds on costs of continuous semimartingales with prescribed marginals. Extending this to curved spaces opens applications where the natural state space is a manifold. In particular, the manifold of symmetric positive-definite (SPD) matrices is a Hadamard manifold of non-positive curvature, so the result applies directly to paths of covariance matrices.
+        </p>
+        <div class="card-grid two-col" style="margin-top: 1.25rem;">
+          <div class="card">
+            <h3>Finance</h3>
+            <p class="meta">Covariance processes · Model-free bounds</p>
+            <p>
+              Covariance swaps, correlation options, and multi-asset claims whose payoff depends on the path of the instantaneous covariance matrix. Once marginal laws of the covariance process are observed (or inferred), the duality supplies model-independent superhedging prices.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Beyond finance</h3>
+            <p class="meta">Diffusion-tensor imaging · Geometric ML</p>
+            <p>
+              Interpolating between SPD measurements while controlling anisotropy and orientation (DTI). Adding a controlled dynamic path to static optimal transport on the SPD manifold for geometric deep-learning pipelines.
+            </p>
+          </div>
+        </div>
+
+        <h2 style="margin-top: 2.75rem;">Key Technical Points</h2>
+        <ul class="muted">
+          <li>Global chart \(\varphi = \mathrm{Log}_p\) via the Cartan–Hadamard theorem reduces the problem to an Euclidean semimartingale with position-dependent drift correction coming from the Christoffel symbols.</li>
+          <li>Localization with exit times of the radial process handles the potentially non-integrable chart drift while preserving the cost (conditional Jensen).</li>
+          <li>Rauch comparison (\(K \le 0\)) controls the diffusion coefficient; Hessian comparison (\(K \ge -\kappa^2\)) supplies a Lyapunov function that rules out explosion.</li>
+          <li>Tightness, closure of the constraint set, and lower semicontinuity follow from the intrinsic coercivity assumption together with Ioffe’s theorem and Zheng’s tightness criterion.</li>
+          <li>The duality identity is obtained by verifying the hypotheses of the Fenchel–Moreau theorem in the form of Deuschel–Stroock after establishing the dynamic-programming identity via Bertsekas–Shreve selection.</li>
+        </ul>
+
+        <div style="margin-top: 2.5rem; padding: 1.25rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);">
+          <p style="margin: 0; font-size: 0.95rem;">
+            <strong>Full report</strong> (setting, geometric comparisons, enlarged-space correspondence, tightness, closure, convexity, dynamic programming, and the duality theorem) is available as PDF.
+          </p>
+          <p class="mt-1" style="margin-bottom: 0;">
+            <a class="btn btn-primary" href="smot-hadamard.pdf" target="_blank" style="margin-top: 0.75rem;">Download full PDF</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>Leo Rasmussen · Independent Study with Prof. Yu-Jui Huang · November 2026</p>
+      <p class="mt-1">
+        <a href="index.html">← Home</a> · <a href="research.html">Research</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
